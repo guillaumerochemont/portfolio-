@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenue sur mon portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      min-height: 100vh;
+      color: #b8c5d6;
+    }
+    h1 { font-size: 48px; color: #fff; line-height: 200px; text-align: center; text-shadow: 0 2px 10px rgba(100,181,246,0.3); }
+    h2 { font-size: 44px; margin-bottom: 80px; text-align: center; color: #64b5f6; text-shadow: 0 3px 12px rgba(100,181,246,0.4); letter-spacing: 2px; }
+    h3 { font-size: 32px; margin-bottom: 20px; color: #64b5f6; text-shadow: 0 2px 10px rgba(100,181,246,0.3); }
+    h4 { font-size: 22px; font-weight: bold; margin-bottom: 10px; color: #64b5f6; }
+    p { font-size: 19px; line-height: 30px; }
+    main {
+      width: 1024px; margin: 0 auto;
+      background: linear-gradient(145deg, #1a1f3a 0%, #2d3a5f 100%);
+      border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 1px solid #64b5f6;
+    }
+    section { padding: 100px; }
+    nav {
+      height: 100px; display: flex;
+      background: rgba(10,14,39,0.8);
+      border-radius: 20px 20px 0 0;
+      padding: 0 40px;
+    }
+    nav a {
+      flex: 1; display: flex; justify-content: center; align-items: center;
+      color: #b8c5d6; font-size: 20px; text-decoration: none; transition: all 0.3s ease; position: relative;
+    }
+    nav a:hover { color: #64b5f6; text-shadow: 0 0 10px rgba(100,181,246,0.5); }
+    nav a:hover::after {
+      content: ''; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 2px; background: #64b5f6; box-shadow: 0 0 10px rgba(100,181,246,0.5);
+    }
+    .main-image {
+      height: 400px; width: 100%; max-width: 1024px;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.8) contrast(1.1);
+      display: block;
+    }
+    .informations { display: flex; justify-content: center; align-items: center; }
+    .informations img {
+      height: 250px; width: 250px; object-fit: cover; object-position: center 30%;
+      border-radius: 50%; border: 3px solid #64b5f6;
+      margin-right: 80px; margin-bottom: 100px;
+      box-shadow: 0 0 20px rgba(100,181,246,0.4); transition: all 0.3s ease;
+    }
+    .informations img:hover { box-shadow: 0 0 30px rgba(100,181,246,0.6); transform: scale(1.05); }
+    .name { font-size: 38px; font-weight: bold; margin-bottom: 20px; color: #fff; }
+    .student { font-size: 30px; font-weight: bold; color: #fff; margin-bottom: 20px; }
+    .city { font-size: 30px; font-style: italic; color: #64b5f6; }
+    .formation-item { display: flex; flex-direction: column; align-items: center; margin-bottom: 60px; }
+    .formation-logo { height: 120px; margin-bottom: 30px; }
+    .formation-text { color: #b8c5d6; text-align: center; line-height: 35px; }
+    .auto-formation { text-align: center; margin-bottom: 50px; font-style: italic; color: #64b5f6; font-size: 18px; }
+    .formation-logos { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; }
+    .formation-logos img { height: 100px; transition: all 0.3s ease; }
+    .formation-logos img:hover { transform: scale(1.1); filter: brightness(1.3) drop-shadow(0 5px 15px rgba(100,181,246,0.3)); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      background: rgba(10, 14, 39, 0.5);
+      border: 1px solid #2d3a5f;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      font-size: 18px;
+      color: #b8c5d6;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    .skill-card:hover {
+      background: rgba(100, 181, 246, 0.1);
+      border-color: #64b5f6;
+      box-shadow: 0 10px 25px rgba(100, 181, 246, 0.3);
+      transform: translateY(-5px);
+      color: #64b5f6;
+    }
+    .project-container {
+      margin-top: 100px; margin-bottom: 150px;
+      display: flex; justify-content: center; align-items: center;
+      background: rgba(10,14,39,0.3);
+      border-radius: 15px; padding: 30px;
+      border: 1px solid #2d3a5f; transition: all 0.3s ease;
+    }
+    .project-container:hover { background: rgba(100,181,246,0.1); border-color: #64b5f6; box-shadow: 0 10px 30px rgba(100,181,246,0.2); transform: translateY(-5px); }
+    .project-container img { width: 500px; margin-right: 60px; border-radius: 10px; transition: all 0.3s ease; }
+    .project-container:hover img { transform: scale(1.02); }
+    #projects ul { list-style-type: disc; margin-left: 20px; }
+    #projects li { font-size: 18px; line-height: 30px; }
+    #projects ul li::marker { color: #64b5f6; }
+    .project-vertical { flex-direction: column; text-align: center; }
+    .project-vertical img { margin: 30px 0; width: 60%; max-width: 300px; }
+    .project-vertical ul { text-align: left; display: inline-block; margin: 0 auto; }
+    .project-cisco img { max-width: 900px; cursor: pointer; }
+    .project-tux img { max-width: 200px !important; width: 40% !important; }
+    /* Styles pour les liens de contact */
+    .contact-links {
+      margin-bottom: 60px;
+    }
+    
+    .contact-links div {
+      height: 50px; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      margin-bottom: 20px; 
+      transition: all 0.3s ease;
+    }
+    
+    .contact-links div:hover { 
+      transform: translateX(10px); 
+    }
+    
+    .contact-links img { 
+      height: 30px; 
+      margin-right: 20px; 
+      filter: brightness(1.2); 
+    }
+    
+    .contact-links a { 
+      color: #b8c5d6; 
+      text-decoration: none; 
+      transition: all 0.3s ease; 
+    }
+    
+    .contact-links a:hover { 
+      color: #64b5f6; 
+      text-shadow: 0 0 10px rgba(100,181,246,0.5); 
+    }
+    
+    /* Styles pour le formulaire */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(10, 14, 39, 0.3);
+      border-radius: 15px;
+      padding: 40px;
+      border: 1px solid #2d3a5f;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin-top: 50px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      color: #64b5f6;
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(26, 31, 58, 0.8);
+      border: 2px solid #2d3a5f;
+      border-radius: 8px;
+      color: #b8c5d6;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #64b5f6;
+      background: rgba(26, 31, 58, 0.9);
+      box-shadow: 0 0 15px rgba(100, 181, 246, 0.2);
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-submit {
+      text-align: center;
+      margin-top: 30px;
+    }
+    
+    .btn-submit {
+      background: linear-gradient(145deg, #64b5f6, #42a5f5);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 5px 15px rgba(100, 181, 246, 0.3);
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(100, 181, 246, 0.4);
+      background: linear-gradient(145deg, #42a5f5, #1e88e5);
+    }
+    
+    .btn-submit:active {
+      transform: translateY(-1px);
+    }
+    
+    footer { height: 300px; display: flex; justify-content: center; align-items: center; flex-direction: column; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); }
+    footer p { color: #64b5f6; line-height: 40px; opacity: 0.8; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; }
+    .modal img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+    .modal:target { display: flex; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mon portfolio</h1>
+  </header>
+  <main>
+    <nav>
+      <a href="#about-me">À propos de moi</a>
+      <a href="#education">Formation</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#annexes">Annexes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <img class="main-image" src="./assets/datacenter.jpg" alt="Photo principale"/>
+
+    <section id="about-me">
+      <div class="informations">
+        <img src="./assets/moi.png" alt="me" />
+        <div>
+          <p class="name">Guillaume ROCHEMONT</p>
+          <p class="student">Étudiant en informatique, systèmes et réseaux</p>
+          <p class="city">Marseille</p>
+        </div>
+      </div>
+      <h2>À propos de moi</h2>
+      <p style="text-align: justify;">
+        Fort d'une expérience de plus de 10 ans en tant que contractuel puis Fonctionnaire d'État, j'ai occupé divers postes en Ressources Humaines qui m'ont permis de développer un fort esprit d'équipe, une grande capacité d'organisation, une aisance relationnelle, une adaptabilité et une rigueur dans le travail. Aujourd'hui, j'entame une démarche de reconversion professionnelle vers les métiers de l'informatique, avec une spécialisation en systèmes et réseaux. Pour accompagner cette transition, je reprends mes études afin de préparer un BTS SIO option SISR via le CNED.
+      </p>
+    </section>
+
+    <section id="education">
+      <h2>Formation</h2>
+      <div class="formation-item">
+        <img src="./assets/cned.png" alt="Logo CNED" class="formation-logo" />
+        <div class="formation-text">
+          <h3>BTS SIO - Services Informatiques aux Organisations</h3>
+          <p>• Option SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</p>
+          <p>• CNED - Formation à distance</p>
+          <p>• En cours (2025-2027)</p>
+        </div>
+      </div>
+      <p class="auto-formation">J'enrichis également mes connaissances par l'auto-formation :</p>
+      <div class="formation-logos">
+        <img src="./assets/openclassrooms.png" alt="OpenClassrooms" />
+        <img src="./assets/udemy.png" alt="Udemy" />
+      </div>
+      <div style="text-align: center; color: #b8c5d6;">
+        <p>• Modèles TCP/IP et OSI</p>
+        <p>• Cisco Packet Tracer</p>
+        <p>• Administration Linux (bases)</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Compétences techniques</h2>
+      <p style="text-align: center; margin-bottom: 50px;">
+        Voici les principales compétences techniques abordées dans le BTS SIO option SISR. 
+        Certaines sont déjà en cours d'apprentissage, d'autres seront approfondies tout au long de mon cursus.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card">Gestion du patrimoine informatique</div>
+        <div class="skill-card">Administration des systèmes et gestion des comptes (Windows, Linux)</div>
+        <div class="skill-card">Configuration des services réseau (DNS, DHCP, OSPF…)</div>
+        <div class="skill-card">Virtualisation (VirtualBox)</div>
+        <div class="skill-card">Sauvegardes et continuité de service</div>
+        <div class="skill-card">Supervision d'un parc (OCS Inventory, GLPI)</div>
+        <div class="skill-card">Cybersécurité et bonnes pratiques</div>
+        <div class="skill-card">Support utilisateur et assistance</div>
+        <div class="skill-card">Travail en mode projet</div>
+        <div class="skill-card">Veille informationnelle</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Réalisations professionnelles</h2>
+      <div class="project-container project-vertical project-cisco">
+        <h3>Cisco Packet Tracer</h3>
+        <h4>Simulation et configuration d'un réseau</h4>
+        <a href="#img-cisco"><img src="./assets/cisco.png" alt="Projet Cisco" /></a>
+        <ul>
+          <li>Création et configuration d'un réseau composé de PC, switchs, routeurs et serveurs</li>
+          <li>Mise en place des services DHCP et DNS</li>
+          <li>Tests de connectivité avec ping</li>
+          <li>Configuration d'un routage dynamique avec le protocole OSPF</li>
+        </ul>
+      </div>
+      <div class="project-container project-vertical project-tux">
+        <h3>Administration Linux (bases)</h3>
+        <h4>Installation et prise en main</h4>
+        <img src="./assets/Tux.png" alt="Projet Linux" />
+        <ul>
+          <li>Installation de Linux comme système principal</li>
+          <li>Prise en main des commandes de base</li>
+          <li>Gestion des fichiers et répertoires</li>
+          <li>Mise à jour et installation de paquets</li>
+        </ul>
+      </div>
+      <div class="project-container project-vertical">
+        <h3>OCS Inventory</h3>
+        <h4>Supervision d'un parc informatique</h4>
+        <img src="./assets/ocs.png" alt="Projet OCS Inventory" />
+        <ul>
+          <li>Installation d'OCS Inventory sur une machine virtuelle</li>
+          <li>Recensement automatique d'un parc d'ordinateurs</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="annexes">
+      <h2>Annexes</h2>
+      <div style="text-align: center; font-size: 20px; line-height: 50px;">
+        <a href="./assets/veille_informationelle.pdf" target="_blank" style="color: #64b5f6; text-decoration: none; display: block;">
+          📄 Consulter ma veille informationnelle (PDF)
+        </a>
+        <a href="./assets/carte_heuristique.pdf" target="_blank" style="color: #64b5f6; text-decoration: none; display: block;">
+          🧩 Voir ma carte heuristique (PDF)
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contactez-moi</h2>
+      
+      <!-- Liens de contact -->
+      <div class="contact-links">
+        <div>
+          <img src="./assets/cv.png" alt="cv" />
+          <a href="./assets/Guillaume_cv.pdf" target="_blank">Télécharger mon CV</a>
+        </div>
+        <div>
+          <img src="./assets/mail.jpg" alt="email" />
+          <a href="mailto:rochemont.g@gmail.com">M'envoyer un e-mail</a>
+        </div>
+        <div>
+          <img src="./assets/linkedin.png" alt="linkedin" />
+          <a href="https://www.linkedin.com/in/guillaume-rochemont">Mon profil LinkedIn</a>
+        </div>
+      </div>
+      
+      <!-- Formulaire de contact -->
+      <div class="contact-form">
+        <h3 style="text-align: center; margin-bottom: 30px;">Ou écrivez-moi directement :</h3>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="name">Nom et Prénom *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="company">Entreprise / Organisation</label>
+            <input type="text" id="company" name="company">
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Objet *</label>
+            <input type="text" id="subject" name="subject" placeholder="Stage, projet, collaboration..." required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+          </div>
+          
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">Envoyer le message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Portfolio réalisé par Guillaume ROCHEMONT</p>
+    <p>BTS SIO - option SISR</p>
+  </footer>
+
+  <div id="img-cisco" class="modal">
+    <a href="#"><img src="./assets/cisco.png" alt="Cisco en plein écran"></a>
+  </div>
+</body>
+</html>
